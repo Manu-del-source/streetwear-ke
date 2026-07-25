@@ -1,416 +1,677 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreetWear KE | Urban Fashion Nairobi</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #161616;
-            --accent: #ffffff;
-            --text-main: #e0e0e0;
-            --text-muted: #888;
-            --whatsapp-green: #25D366;
-            --card-radius: 12px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreetWear KE | Nairobi Streetwear, Shipped From The 254</title>
+<meta name="description" content="StreetWear KE — limited-run streetwear designed in Nairobi. Browse the current drop and order directly on WhatsApp, delivered across the CBD.">
+<meta property="og:title" content="StreetWear KE | Nairobi Streetwear">
+<meta property="og:description" content="Limited-run streetwear designed in Nairobi. Order directly on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=1200">
+<meta name="theme-color" content="#0c0c0d">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+<style>
+:root {
+  --ink: #0c0c0d;
+  --ink-soft: #171615;
+  --paper: #ece5d3;
+  --red: #cf2b24;
+  --green: #1b7a45;
+  --dust: #a39a89;
+  --line: rgba(236, 229, 211, 0.12);
+  --radius: 3px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ticker-h: 34px;
+  --nav-h: 76px;
+}
 
-        h1, h2, h3, .brand-font {
-            font-family: 'Space+Grotesk', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
+html { scroll-behavior: smooth; }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--accent);
-            text-decoration: none;
-        }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
+body {
+  font-family: 'Archivo', sans-serif;
+  background-color: var(--ink);
+  color: var(--paper);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-top: calc(var(--ticker-h) + var(--nav-h));
+}
 
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition);
-        }
+h1, h2, h3 {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
 
-        .nav-links a:hover {
-            color: var(--accent);
-            opacity: 0.7;
-        }
+img { max-width: 100%; display: block; }
 
-        /* Hero Section */
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 5%;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
-                        url('https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=1920');
-            background-size: cover;
-            background-position: center;
-        }
+a { color: inherit; }
 
-        .hero-title {
-            font-size: clamp(3rem, 10vw, 6rem);
-            line-height: 0.9;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-        }
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.8rem 1.2rem;
+  z-index: 2000;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
 
-        .hero-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
-            max-width: 600px;
-            animation: fadeInUp 1.2s ease-out;
-        }
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
 
-        .cta-button {
-            padding: 1rem 2.5rem;
-            background: var(--accent);
-            color: var(--bg-primary);
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            border-radius: 4px;
-            transition: var(--transition);
-            animation: fadeInUp 1.4s ease-out;
-        }
+/* Grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
-        }
+/* Ticker */
+.ticker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--ticker-h);
+  background: var(--red);
+  color: var(--ink);
+  overflow: hidden;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: scrollTicker 22s linear infinite;
+}
+.ticker-track span {
+  padding: 0 1.5rem;
+  text-transform: uppercase;
+}
+.ticker-track span::after { content: '//'; margin-left: 1.5rem; opacity: 0.6; }
+@keyframes scrollTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
-        /* Products Section */
-        .section {
-            padding: 100px 5%;
-        }
+/* Navigation */
+nav {
+  position: fixed;
+  top: var(--ticker-h);
+  width: 100%;
+  height: var(--nav-h);
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(12, 12, 13, 0.82);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+nav.scrolled { background: rgba(12, 12, 13, 0.97); border-bottom-color: rgba(236,229,211,0.2); }
 
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-        }
+.logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.logo span { color: var(--red); }
 
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-links a {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity 0.3s var(--ease);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 2px;
+  background: var(--red);
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { opacity: 0.85; }
 
-        .product-card {
-            background: var(--bg-secondary);
-            border-radius: var(--card-radius);
-            overflow: hidden;
-            transition: var(--transition);
-            border: 1px solid rgba(255,255,255,0.03);
-            position: relative;
-        }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 24px;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--paper);
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.nav-toggle span:nth-child(1) { top: 0; }
+.nav-toggle span:nth-child(2) { top: 11px; }
+.nav-toggle span:nth-child(3) { top: 22px; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
 
-        .product-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255,255,255,0.1);
-        }
+/* Hero */
+header {
+  position: relative;
+  min-height: calc(100vh - var(--ticker-h) - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 5%;
+  background:
+    linear-gradient(180deg, rgba(12,12,13,0.55), rgba(12,12,13,0.85)),
+    url('https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=1920');
+  background-size: cover;
+  background-position: center;
+}
 
-        .product-image {
-            width: 100%;
-            height: 400px;
-            background-size: cover;
-            background-position: center;
-            transition: var(--transition);
-        }
+.hero-stamp {
+  width: 108px;
+  height: 108px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  margin-bottom: 2rem;
+  animation: stampIn 0.6s var(--ease) both;
+  animation-delay: 0.2s;
+}
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-9deg) scale(1.6); }
+  to { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
 
-        .product-card:hover .product-image {
-            transform: scale(1.05);
-        }
+.hero-title {
+  font-size: clamp(3rem, 9vw, 6.2rem);
+  line-height: 0.92;
+  margin-bottom: 1.2rem;
+  animation: fadeInUp 0.8s var(--ease) both;
+  animation-delay: 0.35s;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--dust);
+  margin-bottom: 2.2rem;
+  max-width: 560px;
+  animation: fadeInUp 0.8s var(--ease) both;
+  animation-delay: 0.5s;
+}
 
-        .product-info {
-            padding: 1.5rem;
-        }
+.cta-button {
+  display: inline-block;
+  padding: 1rem 2.4rem;
+  background: var(--red);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  animation: fadeInUp 0.8s var(--ease) both;
+  animation-delay: 0.65s;
+}
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(207, 43, 36, 0.25);
+}
 
-        .product-name {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-        .product-price {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
+/* Sections */
+.section { padding: 100px 5%; }
 
-        .whatsapp-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            width: 100%;
-            padding: 0.8rem;
-            background: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  margin-bottom: 3rem;
+  text-align: center;
+}
 
-        .whatsapp-btn:hover {
-            background: var(--whatsapp-green);
-            border-color: var(--whatsapp-green);
-            color: white;
-        }
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
 
-        /* About Section */
-        .about-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 4rem;
-        }
+.product-card {
+  background: var(--ink);
+  overflow: hidden;
+  transition: background 0.3s var(--ease);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.product-card.is-visible { opacity: 1; transform: translateY(0); }
+.product-card:hover { background: var(--ink-soft); }
 
-        .about-image {
-            width: 100%;
-            border-radius: var(--card-radius);
-            filter: grayscale(1);
-        }
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dust);
+  border-bottom: 1px dashed var(--line);
+}
+.stock-tag { color: var(--green); }
+.stock-tag.low { color: var(--red); }
 
-        .about-text h2 {
-            margin-bottom: 1.5rem;
-        }
+.product-image-wrap { overflow: hidden; }
+.product-image {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.product-card:hover .product-image { transform: scale(1.04); }
 
-        /* Contact Section */
-        .contact-section {
-            background: var(--bg-secondary);
-            text-align: center;
-        }
+.product-info { padding: 1.5rem 1.2rem; }
+.product-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+.product-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  color: var(--dust);
+  margin-bottom: 1.4rem;
+}
+.product-price strong { color: var(--paper); font-weight: 700; }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.85rem;
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.whatsapp-btn i { color: var(--green); transition: color 0.3s var(--ease); }
+.whatsapp-btn:hover { background: var(--green); border-color: var(--green); }
+.whatsapp-btn:hover i { color: var(--paper); }
 
-        .social-links a {
-            font-size: 1.5rem;
-            color: var(--text-main);
-            transition: var(--transition);
-        }
+/* About */
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+.about-media { position: relative; }
+.about-image {
+  width: 100%;
+  border-radius: var(--radius);
+  filter: grayscale(1) contrast(1.05);
+}
+.tag-stamp {
+  position: absolute;
+  bottom: -16px;
+  left: -16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  transform: rotate(-3deg);
+  border-radius: var(--radius);
+}
+.about-text h2 { margin-bottom: 1.5rem; }
+.about-text p { color: var(--dust); margin-bottom: 1rem; }
+.about-text p:last-child { margin-bottom: 0; }
 
-        .social-links a:hover {
-            color: var(--accent);
-            transform: scale(1.2);
-        }
+/* Contact */
+.contact-section {
+  background: var(--ink-soft);
+  text-align: center;
+}
+.contact-section > p { color: var(--dust); max-width: 460px; margin: 0 auto; }
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.2rem;
+}
+.social-links a {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--paper);
+  text-decoration: none;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.social-links a:hover {
+  color: var(--red);
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
 
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+footer {
+  padding: 2.2rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--dust);
+}
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .about-container { grid-template-columns: 1fr; }
-            .hero-title { font-size: 3.5rem; }
-            .section { padding: 60px 5%; }
-        }
+/* Floating WhatsApp CTA */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  text-decoration: none;
+  z-index: 900;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: transform 0.3s var(--ease);
+}
+.whatsapp-float:hover { transform: scale(1.08); }
 
-        footer {
-            padding: 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-    </style>
+/* Mobile */
+@media (max-width: 860px) {
+  .about-container { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: fixed;
+    top: calc(var(--ticker-h) + var(--nav-h));
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--ticker-h) - var(--nav-h));
+    background: var(--ink);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    transform: translateX(100%);
+    transition: transform 0.35s var(--ease);
+  }
+  .nav-links.is-open { transform: translateX(0); }
+  .nav-links a { font-size: 1.3rem; }
+
+  .section { padding: 64px 5%; }
+  .hero-title { font-size: 3.4rem; }
+  .product-image { height: 320px; }
+}
+</style>
 </head>
 <body>
 
-    <nav>
-        <a href="#" class="logo">STREETWEAR KE</a>
-        <div class="nav-links">
-            <a href="#featured">Shop</a>
-            <a href="#about">Our Story</a>
-            <a href="#contact">Contact</a>
+<div class="grain" aria-hidden="true"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Nairobi · 254</span><span>WhatsApp orders only</span><span>CBD delivery in 24 hrs</span><span>Limited drops, no restocks</span>
+    <span>Nairobi · 254</span><span>WhatsApp orders only</span><span>CBD delivery in 24 hrs</span><span>Limited drops, no restocks</span>
+  </div>
+</div>
+
+<nav id="siteNav">
+  <a href="#" class="logo">STREETWEAR<span>KE</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#featured">Shop</a>
+    <a href="#about">Our Story</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header id="main">
+  <div class="hero-stamp">Nairobi<br>254</div>
+  <h1 class="hero-title">NOT JUST<br>CLOTHES.</h1>
+  <p class="hero-subtitle">Premium streetwear designed for the streets of Nairobi. Minimal aesthetics, maximum impact.</p>
+  <a href="#featured" class="cta-button">View The Drop</a>
+</header>
+
+<section id="featured" class="section">
+  <p class="eyebrow">Manifest — Current Drop</p>
+  <h2 class="section-title">Featured Drops</h2>
+  <div class="product-grid" id="productGrid">
+    <!-- Products injected by JavaScript -->
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="about-container">
+    <div class="about-media">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=800"
+           alt="StreetWear KE design studio in Nairobi" class="about-image" loading="lazy" width="800" height="600">
+      <span class="tag-stamp">Est. Nairobi</span>
+    </div>
+    <div class="about-text">
+      <p class="eyebrow" style="text-align:left;">Our Story</p>
+      <h2>Designed In Nairobi</h2>
+      <p>StreetWear KE was born from the vibrant energy of 254. We blend global urban trends with local grit to create pieces that speak for themselves.</p>
+      <p>Quality over quantity. Always. Every drop is limited, ensuring you stand out from the crowd.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <p class="eyebrow">Get In Touch</p>
+  <h2 class="section-title">Talk To Us</h2>
+  <p>Follow our journey or reach out for custom orders — we reply fastest on WhatsApp.</p>
+  <div class="social-links">
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    <a href="#" aria-label="X, formerly Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+    <a href="https://wa.me/254700000000" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="year"></span> STREETWEAR KE. MADE IN KENYA.
+</footer>
+
+<a href="https://wa.me/254700000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat with us on WhatsApp">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</a>
+
+<script>
+// ---- Product data: edit freely, "stock" is just a display label ----
+const WHATSAPP_NUMBER = "254700000000"; // Replace with real number
+
+const products = [
+  { name: "Midnight Tech Hoodie",     price: "3,500", stock: "Available", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600" },
+  { name: "Urban Oversized Tee",      price: "1,800", stock: "Available", image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=600" },
+  { name: "City Runner V2",          price: "5,500", stock: "Low Stock", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600" },
+  { name: "Cargo Street Pants",       price: "2,800", stock: "Available", image: "https://images.unsplash.com/photo-1624371414361-e6e8ea7c7987?auto=format&fit=crop&q=80&w=600" },
+  { name: "Distressed Denim Jacket",  price: "4,200", stock: "Low Stock", image: "https://images.unsplash.com/photo-1576905341935-42d45222705d?auto=format&fit=crop&q=80&w=600" },
+  { name: "Signature Snapback",       price: "1,200", stock: "Available", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&q=80&w=600" }
+];
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map((product, i) => {
+    const lot = String(i + 1).padStart(2, '0');
+    const stockClass = product.stock === "Low Stock" ? "low" : "";
+    const waMessage = encodeURIComponent(`Hi StreetWear KE, I would like to order the ${product.name}`);
+    return `
+      <article class="product-card">
+        <div class="card-top">
+          <span>Lot — ${lot}</span>
+          <span class="stock-tag ${stockClass}">${product.stock}</span>
         </div>
-    </nav>
-
-    <header>
-        <h1 class="hero-title">NOT JUST<br>CLOTHES.</h1>
-        <p class="hero-subtitle">Premium streetwear designed for the streets of Nairobi. Minimal aesthetics, maximum impact.</p>
-        <a href="#featured" class="cta-button">Browse Collection</a>
-    </header>
-
-    <section id="featured" class="section">
-        <h2 class="section-title">Featured Drops</h2>
-        <div class="product-grid" id="productGrid">
-            <!-- Products will be injected by JavaScript -->
+        <div class="product-image-wrap">
+          <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" width="600" height="700">
         </div>
-    </section>
-
-    <section id="about" class="section">
-        <div class="about-container">
-            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=800" alt="Brand Studio" class="about-image">
-            <div class="about-text">
-                <h2>Designed in Nairobi</h2>
-                <p>StreetWear KE was born from the vibrant energy of 254. We blend global urban trends with local grit to create pieces that speak for themselves.</p>
-                <br>
-                <p>Quality over quantity. Always. Every drop is limited, ensuring you stand out from the crowd.</p>
-            </div>
+        <div class="product-info">
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">KES <strong>${product.price}</strong></div>
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}" target="_blank" rel="noopener" class="whatsapp-btn">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp
+          </a>
         </div>
-    </section>
+      </article>
+    `;
+  }).join('');
+}
 
-    <section id="contact" class="section contact-section">
-        <h2 class="section-title">Get In Touch</h2>
-        <p>Follow our journey or reach out for custom orders.</p>
-        <div class="social-links">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-            <a href="https://wa.me/254700000000"><i class="fab fa-whatsapp"></i></a>
-        </div>
-    </section>
+// Reveal-on-scroll via IntersectionObserver (falls back to instant-visible if unsupported)
+function initReveal() {
+  const cards = document.querySelectorAll('.product-card');
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach(card => card.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(card => observer.observe(card));
+}
 
-    <footer>
-        &copy; 2024 STREETWEAR KE. MADE IN KENYA.
-    </footer>
+// Sticky nav shadow/background on scroll
+function initNavScroll() {
+  const nav = document.getElementById('siteNav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
-    <script>
-        const products = [
-            {
-                name: "Midnight Tech Hoodie",
-                price: "3,500",
-                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600"
-            },
-            {
-                name: "Urban Oversized Tee",
-                price: "1,800",
-                image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=600"
-            },
-            {
-                name: "City Runner V2",
-                price: "5,500",
-                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600"
-            },
-            {
-                name: "Cargo Street Pants",
-                price: "2,800",
-                image: "https://images.unsplash.com/photo-1624371414361-e6e8ea7c7987?auto=format&fit=crop&q=80&w=600"
-            },
-            {
-                name: "Distressed Denim Jacket",
-                price: "4,200",
-                image: "https://images.unsplash.com/photo-1576905341935-42d45222705d?auto=format&fit=crop&q=80&w=600"
-            },
-            {
-                name: "Signature Snapback",
-                price: "1,200",
-                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&q=80&w=600"
-            }
-        ];
+// Mobile nav toggle
+function initNavToggle() {
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+  links.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    });
+  });
+}
 
-        const WHATSAPP_NUMBER = "254700000000"; // Replace with real number
-
-        function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = products.map(product => `
-                <div class="product-card">
-                    <div class="product-image" style="background-image: url('${product.image}')"></div>
-                    <div class="product-info">
-                        <div class="product-name">${product.name}</div>
-                        <div class="product-price">KES ${product.price}</div>
-                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=Hi StreetWear KE, I would like to order the ${encodeURIComponent(product.name)}" 
-                           target="_blank" 
-                           class="whatsapp-btn">
-                            <i class="fab fa-whatsapp"></i> Order on WhatsApp
-                        </a>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Simple Reveal Animation on Scroll
-        function revealOnScroll() {
-            const cards = document.querySelectorAll('.product-card');
-            cards.forEach(card => {
-                const cardTop = card.getBoundingClientRect().top;
-                if (cardTop < window.innerHeight - 50) {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }
-            });
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            renderProducts();
-            
-            // Set initial styles for animation
-            document.querySelectorAll('.product-card').forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'all 0.6s ease-out';
-            });
-
-            window.addEventListener('scroll', revealOnScroll);
-            revealOnScroll(); // Initial check
-        });
-    </script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  initReveal();
+  initNavScroll();
+  initNavToggle();
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
 </body>
 </html>
